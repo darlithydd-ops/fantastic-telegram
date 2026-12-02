@@ -1,6 +1,12 @@
 {
-  "name": "Flutter Development",
+  "name": "Flutter Android Development",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "17",
+      "installGradle": false
+    }
+  },
   "customizations": {
     "vscode": {
       "extensions": [
@@ -9,9 +15,10 @@
       ]
     }
   },
-  "postCreateCommand": "git clone https://github.com/flutter/flutter.git -b stable /home/vscode/flutter",
   "remoteEnv": {
-    "PATH": "${containerEnv:PATH}:/home/vscode/flutter/bin"
+    "ANDROID_HOME": "/home/vscode/android-sdk",
+    "PATH": "${containerEnv:PATH}:/home/vscode/flutter/bin:/home/vscode/android-sdk/cmdline-tools/latest/bin:/home/vscode/android-sdk/platform-tools"
   },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
   "remoteUser": "vscode"
 }
